@@ -1,0 +1,272 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+}
+
+/* HEADER — зелёный, 3% высоты экрана */
+.site-header {
+  background-color: green;
+  color: white;
+  height: 3vh;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.header-logo {
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header-nav a,
+.site-section .section-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.header-nav a:hover,
+.site-section .section-nav a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.header-nav a.active,
+.site-section .section-nav a.active {
+  background: rgba(255,255,255,0.35);
+  font-weight: bold;
+}
+
+.lang-btn {
+  background: white;
+  color: green;
+  border: none;
+  padding: 2px 10px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 3px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.lang-btn:hover {
+  background: #e0ffe0;
+}
+
+/* MAIN — 89% высоты экрана, три колонки 1:4:1 */
+.site-main {
+  display: flex;
+  flex: 1;
+  height: 89vh;
+  min-height: 0;
+}
+
+/* SECTION — золотой, 20% ширины */
+.site-section {
+  background-color: gold;
+  width: 20%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 8px;
+  overflow: auto;
+}
+
+.section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-nav a {
+  background: rgba(0,0,0,0.08);
+  color: #333 !important;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.section-nav a.active {
+  background: rgba(0,0,0,0.2) !important;
+  color: #000 !important;
+}
+
+/* ARTICLE — синий, 60% ширины */
+.site-article {
+  background-color: blue;
+  color: white;
+  width: 60%;
+  flex-shrink: 0;
+  padding: 24px;
+  overflow: auto;
+}
+
+.site-article h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.site-article p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.site-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.site-article th,
+.site-article td {
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.site-article th {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ASIDE — бирюзовый, 20% ширины */
+.site-aside {
+  background-color: darkturquoise;
+  width: 20%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 8px;
+  overflow: auto;
+}
+
+.tag-cloud strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #003;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: rgba(255,255,255,0.3);
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: default;
+  transition: background 0.2s;
+}
+
+.tag:hover {
+  background: rgba(255,255,255,0.55);
+}
+
+/* Баннеры */
+.banner {
+  background: rgba(0,0,0,0.1);
+  border: 1px dashed rgba(0,0,0,0.3);
+  border-radius: 4px;
+  text-align: center;
+  padding: 12px 4px;
+  font-size: 12px;
+  color: rgba(0,0,0,0.5);
+  margin-top: 8px;
+}
+
+/* FOOTER — красный, 4% высоты */
+.site-footer {
+  background-color: red;
+  color: white;
+  height: 4vh;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Страница 404 */
+.not-found {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.not-found h1 {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.not-found p {
+  font-size: 18px;
+}
+
+/* Адаптив для мобилки (800x600 и меньше) */
+@media (max-width: 800px) {
+  .site-main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .site-section,
+  .site-article,
+  .site-aside {
+    width: 100%;
+  }
+
+  .site-section {
+    height: auto;
+    padding: 8px;
+  }
+
+  .section-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .site-article {
+    min-height: 300px;
+  }
+
+  .site-aside {
+    height: auto;
+  }
+
+  .header-nav {
+    display: none;
+  }
+}
